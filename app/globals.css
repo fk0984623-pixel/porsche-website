@@ -1,0 +1,475 @@
+@import "tailwindcss";
+
+/* ═══════════════════════════════════════════════════════════════════════
+   ULTRA-PREMIUM DARK LUXURY DESIGN SYSTEM
+   ─────────────────────────────────────────────────────────────────────
+   · Custom semantic color variables
+   · Tailwind v4 @theme tokens → generate utilities (text-gold, bg-ink, …)
+   · Glassmorphism, gradients, grain, premium typography
+   · Reusable component classes + keyframe animations
+   ═══════════════════════════════════════════════════════════════════════ */
+
+@theme inline {
+  /* ── Palette ─────────────────────────────────────────────────────── */
+  --color-void: #050507;
+  --color-ink: #0b0b0e;
+  --color-onyx: #121217;
+  --color-slate-ink: #1a1a21;
+
+  --color-gold: #c9a86a;
+  --color-gold-light: #e9d5a3;
+  --color-champagne: #f5edda;
+  --color-gold-deep: #8a6a2f;
+  --color-ivory: #f7f4ec;
+  --color-mist: #8f8a80;
+  --color-ash: #5b564d;
+
+  /* ── Typography ──────────────────────────────────────────────────── */
+  --font-display: var(--font-playfair);
+  --font-sans: var(--font-manrope);
+  --font-mono: var(--font-jetbrains);
+}
+
+/* ── Runtime CSS variables (used by raw styles + JS) ─────────────────── */
+:root {
+  color-scheme: dark;
+
+  --background: #050507;
+  --foreground: #f7f4ec;
+
+  /* Glassmorphism */
+  --glass-bg: rgba(255, 255, 255, 0.04);
+  --glass-bg-strong: rgba(20, 20, 26, 0.55);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-border-strong: rgba(201, 168, 106, 0.28);
+  --glass-blur: 18px;
+
+  /* Gradients */
+  --gradient-gold: linear-gradient(
+    100deg,
+    #8a6a2f 0%,
+    #c9a86a 22%,
+    #f5edda 40%,
+    #e9d5a3 55%,
+    #c9a86a 70%,
+    #8a6a2f 100%
+  );
+  --gradient-aurora: radial-gradient(
+      60% 70% at 18% 12%,
+      rgba(201, 168, 106, 0.16) 0%,
+      transparent 60%
+    ),
+    radial-gradient(
+      55% 65% at 82% 18%,
+      rgba(120, 96, 40, 0.14) 0%,
+      transparent 62%
+    ),
+    radial-gradient(
+      70% 70% at 50% 105%,
+      rgba(201, 168, 106, 0.06) 0%,
+      transparent 70%
+    );
+  --gradient-aurora-animated: linear-gradient(
+      115deg,
+      transparent 20%,
+      rgba(201, 168, 106, 0.05) 40%,
+      rgba(245, 237, 218, 0.07) 50%,
+      rgba(201, 168, 106, 0.05) 60%,
+      transparent 80%
+    );
+
+  /* Glow */
+  --glow-gold: 0 0 60px rgba(201, 168, 106, 0.2);
+  --glow-gold-soft: 0 8px 40px rgba(201, 168, 106, 0.12);
+}
+
+/* ═══════════════════════════════ Base ═════════════════════════════════ */
+* {
+  border-color: var(--glass-border);
+}
+
+html {
+  scroll-behavior: auto; /* Lenis handles smooth scrolling */
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+  min-height: 100vh;
+  touch-action: manipulation;
+}
+
+/* Hide native cursor only when the custom cursor is active (pointer-fine) */
+@media (pointer: fine) {
+  body[data-custom-cursor="on"],
+  body[data-custom-cursor="on"] a,
+  body[data-custom-cursor="on"] button,
+  body[data-custom-cursor="on"] input,
+  body[data-custom-cursor="on"] textarea,
+  body[data-custom-cursor="on"] [role="button"],
+  body[data-custom-cursor="on"] [data-cursor="pointer"] {
+    cursor: none;
+  }
+}
+
+::selection {
+  background: rgba(201, 168, 106, 0.32);
+  color: #fff;
+}
+
+/* ── Custom scrollbar ─────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 9px;
+}
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(var(--color-gold-deep), var(--color-gold));
+  border-radius: 999px;
+  border: 2px solid var(--background);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(var(--color-gold), var(--color-gold-light));
+}
+
+/* ── Focus ring for accessibility ─────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* ═══════════════════════════ Component classes ═════════════════════════ */
+
+/* Gradient gold text — cinematic typography */
+.text-gradient-gold {
+  background: var(--gradient-gold);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* Gradient gold with shimmer animation on intro */
+.text-shimmer {
+  background: var(--gradient-gold);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: shimmer 6s linear infinite;
+}
+
+/* Glassmorphism panel */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+  border: 1px solid var(--glass-border);
+}
+
+.glass-strong {
+  background: var(--glass-bg-strong);
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  border: 1px solid var(--glass-border);
+}
+
+/* Gold hairline border panel */
+.glass-gold {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--glass-bg-strong), var(--glass-bg-strong)) padding-box,
+    linear-gradient(
+        135deg,
+        rgba(201, 168, 106, 0.5),
+        rgba(255, 255, 255, 0.06) 55%
+      )
+      border-box;
+}
+
+/* Hairline gradient divider */
+.hairline {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(201, 168, 106, 0.45),
+    transparent
+  );
+}
+
+/* Grain / film overlay */
+.grain {
+  position: relative;
+}
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: -50%;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.04;
+  animation: grain 8s steps(10) infinite;
+}
+
+/* Radial vignette for cinematic depth */
+.vignette {
+  background: radial-gradient(
+    ellipse at center,
+    transparent 45%,
+    rgba(0, 0, 0, 0.6) 100%
+  );
+}
+
+/* Animated aurora rays sweeping behind the hero */
+.aurora-rays {
+  background: var(--gradient-aurora-animated);
+  background-size: 300% 100%;
+  animation: aurora 14s linear infinite;
+}
+
+/* ── Display typography helpers ───────────────────────────────────────── */
+.display-hero {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+}
+.section-label {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.42em;
+  font-size: 0.68rem;
+  color: var(--color-gold);
+}
+
+/* ── Utility animation helpers exposed to JS ──────────────────────────── */
+.animate-float-slow {
+  animation: float-slow 9s ease-in-out infinite;
+}
+.animate-spin-slow {
+  animation: spin-slow 22s linear infinite;
+}
+.animate-marquee {
+  animation: marquee 28s linear infinite;
+}
+
+/* Cinematic light beam sweeping across the scene */
+.light-beam {
+  position: absolute;
+  width: 46vw;
+  height: 160%;
+  top: -30%;
+  transform: rotate(24deg);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 238, 205, 0.05),
+    rgba(201, 168, 106, 0.12),
+    transparent
+  );
+  filter: blur(34px);
+  pointer-events: none;
+  animation: beam 11s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Overflow mask for split-line text reveals */
+.hero-line-mask {
+  display: block;
+  overflow: hidden;
+}
+
+/* Soft spotlight cone behind the hero car */
+.spotlight-cone {
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 240, 210, 0.13),
+    rgba(201, 168, 106, 0.04) 55%,
+    transparent 90%
+  );
+  filter: blur(28px);
+}
+
+/* ══════════════════════════════ Keyframes ══════════════════════════════ */
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes aurora {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes grain {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  10% {
+    transform: translate(-5%, -8%);
+  }
+  30% {
+    transform: translate(3%, -12%);
+  }
+  50% {
+    transform: translate(-8%, 6%);
+  }
+  70% {
+    transform: translate(12%, -4%);
+  }
+  90% {
+    transform: translate(-6%, 10%);
+  }
+}
+
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-24px);
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.8;
+  }
+  70% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes beam {
+  0% {
+    left: -60%;
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    left: 135%;
+    opacity: 0;
+  }
+}
+
+/* Video progress bar */
+input[type="range"].video-progress {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  outline: none;
+}
+input[type="range"].video-progress::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--color-gold);
+  cursor: pointer;
+  border: 2px solid var(--color-champagne);
+  box-shadow: 0 0 10px rgba(201, 168, 106, 0.5);
+}
+input[type="range"].video-progress::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--color-gold);
+  cursor: pointer;
+  border: 2px solid var(--color-champagne);
+  box-shadow: 0 0 10px rgba(201, 168, 106, 0.5);
+}
+
+/* Card 3D preserve-3d */
+.vehicle-card-3d {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* Hide native cursor on video controls */
+.video-modal-cursor-none {
+  cursor: none;
+}
+@media (pointer: coarse) {
+  .video-modal-cursor-none {
+    cursor: auto;
+  }
+}
+
+/* Reduced motion — disable decorative animation */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .vehicle-card-3d {
+    transform: none !important;
+  }
+}
+

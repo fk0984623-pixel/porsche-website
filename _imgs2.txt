@@ -1,0 +1,15 @@
+﻿===== Porsche Taycan =====
+[1] PORSCHE Taycan 4S 1024x768 bright=86.7 :: https://live.staticflickr.com/65535/51596994733_dd472f1785_b.jpg
+[5] Porsche Taycan Turbo 1024x716 bright=109.9 :: https://live.staticflickr.com/65535/48769445271_f6216db37d_b.jpg
+[6] Porsche Taycan Turbo S 1024x661 bright=68.2 :: https://live.staticflickr.com/65535/48769974448_6a590dfc4f_b.jpg
+[7] 2020 Porsche Taycan Turbo S 1024x768 bright=95.4 :: https://live.staticflickr.com/65535/51292224828_53f96d31c8_b.jpg
+[8] Porsche Taycan Turbo S 1023x725 bright=61.9 :: https://live.staticflickr.com/65535/48769974903_760a59c682_b.jpg
+[9] Porsche Taycan Turbo S 1024x700 bright=78.7 :: https://live.staticflickr.com/65535/48769973948_c30edbb6af_b.jpg
+===== Porsche Panamera =====
+  QUERY FAIL after retries
+===== Porsche Cayenne =====
+  QUERY FAIL after retries
+===== Porsche Macan =====
+  QUERY FAIL after retries
+===== Porsche 718 Cayman =====
+  QUERY FAIL after retries
